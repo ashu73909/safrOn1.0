@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>safrOn1.0 · On-device research platform</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script defer src="/static/render.js"></script>
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#overview"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>safrOn1.0 <small>On-device research</small></span>
+    </a>
+    <p class="nav-label">Workspace</p>
+    <nav aria-label="Research workspace">
+      <a href="#overview" data-page="overview"><span aria-hidden="true">◈</span> Research Overview</a>
+      <a href="#index" data-page="index"><span aria-hidden="true">▤</span> Incremental Indexing Lab</a>
+      <a href="#routing" data-page="routing"><span aria-hidden="true">ϟ</span> Adaptive Resource Routing Lab</a>
+      <a href="#benchmarks" data-page="benchmarks"><span aria-hidden="true">▥</span> Research Benchmarks</a>
+      <a href="#chat" data-page="chat"><span aria-hidden="true">▱</span> AI Chat</a>
+      <a href="#diagnostics" data-page="diagnostics"><span aria-hidden="true">⚙</span> System Diagnostics</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <p class="nav-label">Local runtime</p>
+      <p id="side-model"><i class="status-dot"></i> Connecting…</p>
+      <p id="side-embedding" class="muted"></p>
+      <a href="/docs" target="_blank" rel="noreferrer">API reference ↗</a>
+    </div>
+  </aside>
+  <main>
+    <header class="topbar">
+      <span><span class="muted">Workspace</span> <span class="divider">/</span> <span id="breadcrumb">Research Overview</span></span>
+      <span class="pill" id="connection"><i class="status-dot"></i> Connecting</span>
+    </header>
+    <div class="workspace">
+      <div id="guide" hidden></div>
+      <section data-view="overview" aria-labelledby="overview-title">
+        <div class="hero">
+          <div>
+            <p class="eyebrow">Research overview</p>
+            <h1 id="overview-title">Resource-aware<br class="hero-break"> on-device intelligence</h1>
+            <p class="hero-copy">safrOn1.0 tests how a local assistant can update its knowledge with less embedding work and adapt inference to available device resources.</p>
+          </div>
+          <button class="primary" data-action="start-guide"><span aria-hidden="true">▷</span> Start Research Demo</button>
+        </div>
+        <dl class="metrics" id="overview-metrics" aria-label="Local system metrics"></dl>
+        <div class="contributions">
+          <article class="card contribution indexing">
+            <header><span class="eyebrow cyan">Research question 1 · Retrieval</span><span class="module-icon cyan" aria-hidden="true">▤</span></header>
+            <h2>Redundant re-indexing</h2>
+            <p>Rebuilding a hybrid index after a small edit repeats embedding work for unchanged text.</p>
+            <div class="solution"><strong>Incremental hybrid indexing</strong><br>SHA-256 identifies reusable chunks. SQLite commits BM25 postings, dense vectors, and source changes together.</div>
+            <div id="overview-index" class="evidence"><p>Loading indexing evidence…</p></div>
+            <a class="button secondary" href="#index">Open Indexing Lab <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="card contribution routing">
+            <header><span class="eyebrow violet">Research question 2 · Inference</span><span class="module-icon violet" aria-hidden="true">ϟ</span></header>
+            <h2>Fixed inference workload</h2>
+            <p>Fixed budgets keep retrieval and generation workloads high even as battery, thermals, or available memory change.</p>
+            <div class="solution"><strong>Adaptive inference routing</strong><br>Four tiers set context, retrieval depth, and output limits. Hysteresis delays recovery when readings fluctuate.</div>
+            <div id="overview-inference" class="evidence"><p>Loading inference evidence…</p></div>
+            <a class="button secondary" href="#routing">Open Routing Lab <span aria-hidden="true">→</span></a>
+          </article>
+        </div>
+        <div class="card architecture">
+          <div><h2>Research architecture</h2><p>Updatable evidence and resource-aware inference meet at prompt construction.</p></div>
+          <div class="pipeline">
+            <div><b>Index path</b><span>Parse &amp; chunk</span><i>→</i><span>Hash &amp; compare</span><i>→</i><span>Commit BM25 + vectors</span></div>
+            <div><b>Query path</b><span>Sample &amp; route</span><i>→</i><span>Retrieve &amp; fuse</span><i>→</i><span>Budget prompt</span><i>→</i><span>Generate locally</span></div>
+          </div>
+        </div>
+        <div class="card card-footer"><div><h2>Experimental evidence</h2><p id="overview-evidence"></p></div><a href="#benchmarks" class="button secondary">View Benchmarks →</a></div>
+      </section>
+      <section data-view="index" aria-labelledby="index-title" hidden>
+        <div class="page-title"><div><p class="eyebrow cyan">Research question 1</p><h1 id="index-title">Incremental Indexing Lab</h1><p>Measure what actually changes after a document revision.</p></div>
+          <button class="primary" data-action="index-demo">▷ Run Incremental Indexing Demo</button></div>
+        <p class="status" id="index-status" role="status"></p>
+        <div class="card"><div class="pipeline single"><b>Index update</b><span>Parse &amp; chunk</span><i>→</i><span>Hash</span><i>→</i><span>Compare</span><i>→</i><span>Reuse or embed</span><i>→</i><span>Commit</span></div></div>
+        <div id="index-results" class="result-area"><div class="card empty">Run the isolated demo to compare a real incremental update with a fresh rebuild of the same final corpus.</div></div>
+        <div class="grid split">
+          <article class="card">
+            <div class="card-heading"><h2>Indexed documents</h2><label class="button secondary file-button">Upload<input type="file" id="upload" accept=".pdf,.md,.txt"></label></div>
+            <p class="status" id="document-status" role="status"></p>
+            <label>Document <select id="document-select"></select></label>
+            <div id="doc-tools" class="button-row" hidden>
+              <label class="button secondary file-button">Replace<input type="file" id="replace-file" accept=".pdf,.md,.txt"></label>
+              <button class="secondary" data-action="rename">Rename</button><button class="danger" data-action="delete">Delete</button>
+            </div>
+            <form id="rename-form" class="stack" hidden><label>New filename<input id="rename-name" required maxlength="180"></label><button class="secondary">Save name</button></form>
+            <div id="doc-inspect"></div>
+            <form id="edit-form" class="stack" hidden><label>Text source<textarea rows="7" id="edit-text" required maxlength="1000000"></textarea></label><button class="primary">Save incremental update</button></form>
+          </article>
+          <article class="card"><h2>Operation history</h2><p>Changes to your committed index appear here.</p><div id="operation-history"></div></article>
+        </div>
+      </section>
+      <section data-view="routing" aria-labelledby="routing-title" hidden>
+        <div class="page-title"><div><p class="eyebrow violet">Research question 2</p><h1 id="routing-title">Adaptive Resource Routing Lab</h1><p>Inspect live resources or run a real inference comparison with controlled inputs.</p></div>
+          <button class="primary" data-action="routing-demo">▷ Run Adaptive Routing Demo</button></div>
+        <p class="status" id="routing-status" role="status"></p>
+        <div class="grid split">
+          <article class="card"><div class="card-heading"><h2>Live device telemetry</h2><span class="tag green">Live</span></div><div id="routing-live"></div></article>
+          <article class="card">
+            <div class="card-heading"><h2>Resource simulation</h2><span class="tag amber">Simulated inputs</span></div>
+            <form id="simulation-form" class="stack">
+              <div class="field-grid">
+                <label>Scenario<select id="profile"><option value="battery">Low battery</option><option value="healthy">Healthy</option><option value="thermal">Severe thermal</option><option value="memory">Low available memory</option><option value="critical">Critical</option></select></label>
+                <label>Battery (%)<input id="battery" type="number" min="0" max="100" value="12" placeholder="Unavailable"></label>
+                <label>Available memory (MiB)<input id="ram" type="number" min="0" max="262144" required value="3800"></label>
+                <label>Thermal state<select id="thermal"><option>normal</option><option>warm</option><option value="hot">severe</option><option>critical</option><option>unknown</option></select></label>
+                <label class="check"><input type="checkbox" id="charging"> Charging</label>
+              </div>
+              <label>Comparison question<input id="research-prompt" maxlength="4000" placeholder="What color is the survey beacon at Alder Station?"></label>
+              <div class="button-row"><button class="secondary" name="mode" value="policy">Preview policy</button><button class="primary" name="mode" value="measure">Run fixed vs adaptive</button><button type="button" class="secondary" data-action="reset-simulation">Reset</button></div>
+            </form>
+          </article>
+        </div>
+        <div id="routing-results" class="result-area"></div>
+        <div id="simulation-trace" class="result-area"></div>
+      </section>
+      <section data-view="benchmarks" aria-labelledby="benchmark-title" hidden>
+        <div class="page-title"><div><p class="eyebrow">Recorded experiments</p><h1 id="benchmark-title">Research Benchmarks</h1><p>Measured indexing and inference results with raw runs, provenance, and test evidence.</p></div>
+          <div class="button-row"><button class="secondary" data-action="export-json">Export JSON</button><button class="secondary" data-action="export-csv">Export CSV</button></div></div>
+        <p class="status" id="bench-status" role="status"></p>
+        <div class="grid split">
+          <article class="card"><h2>Track A · Index maintenance</h2><p>Compare 1%, 5%, and 20% change on an isolated labelled corpus with 100 chunks.</p><button class="primary" data-action="index-matrix">Run change-fraction sweep</button>
+            <details class="settings"><summary>Custom indexing run</summary><form id="custom-index" class="stack"><div class="field-grid">
+              <label>Corpus chunks<input name="size" type="number" min="10" max="500" value="100" required></label>
+              <label>Change (%)<input name="fraction" type="number" min="1" max="100" value="5" required></label>
+              <label>Repetitions<input name="repetitions" type="number" min="1" max="30" value="2" required></label>
+              <label>Seed<input name="seed" type="number" min="0" max="2147483548" value="42" required></label>
+              <label>Mutation<select name="mutation"><option value="modify">Text modifications</option><option value="mixed">Mixed operations</option></select></label>
+            </div><button class="secondary">Run custom indexing experiment</button></form></details>
+          </article>
+          <article class="card"><h2>Track B · Adaptive inference</h2><p>Run paired CPU inference under four simulated resource profiles.</p><button class="primary" data-action="routing-matrix">Run resource-profile sweep</button>
+            <details class="settings"><summary>Custom inference and ablations</summary><form id="custom-inference" class="stack"><div class="field-grid">
+              <label>Profile<select name="profile"><option value="battery">Low battery</option><option value="thermal">Severe thermal</option><option value="memory">Memory constrained</option><option value="healthy">Healthy</option><option value="critical">Critical</option></select></label>
+              <label>Policy ablation<select name="ablation"><option value="all">All signals and budgets</option><option value="no_hysteresis">Threshold only</option><option value="battery">Battery only</option><option value="thermal">Thermal only</option><option value="memory">Memory only</option><option value="context">Context only</option><option value="retrieval">Retrieval only</option><option value="output">Output only</option></select></label>
+              <label>Repetitions<input name="repetitions" type="number" min="1" max="50" value="2" required></label>
+              <label>Warm-up pairs<input name="warmup" type="number" min="0" max="5" value="0" required></label>
+              <label>Seed<input name="seed" type="number" min="0" max="2147483548" value="42" required></label>
+            </div><button class="secondary">Run custom inference experiment</button></form></details>
+          </article>
+        </div>
+        <div id="bench-results" class="result-area"></div>
+        <div id="test-evidence" class="result-area"></div>
+      </section>
+      <section data-view="chat" aria-labelledby="chat-title" hidden>
+        <div class="page-title"><div><p class="eyebrow">Local inference</p><h1 id="chat-title">AI Chat</h1><p>Ask the local model a question and inspect how retrieval and routing shaped its answer.</p></div><div class="button-row"><label class="button secondary file-button">Upload document<input type="file" id="chat-upload" accept=".pdf,.md,.txt"></label><button class="secondary" data-action="new-chat">New conversation</button></div></div>
+        <article class="card chat-card">
+          <div id="messages" role="log" aria-live="polite">
+            <p class="muted">Start a conversation or ask about an indexed document.</p>
+          </div>
+          <form id="chat-form" class="stack">
+            <div class="field-grid chat-options"><label>Search <select id="chat-mode"><option value="hybrid">Hybrid · BM25 + dense</option><option value="bm25">BM25 keyword</option><option value="dense">Dense vectors</option><option value="off">No documents</option></select></label><label>Document <select id="chat-document"></select></label></div>
+            <p class="status" id="chat-status" role="status"></p>
+            <label for="chat-prompt">Message</label>
+            <div class="composer"><textarea id="chat-prompt" rows="3" required maxlength="24000" placeholder="Ask safrOn1.0"></textarea><button class="primary">Send ↑</button></div>
+          </form>
+        </article>
+      </section>
+      <section data-view="diagnostics" aria-labelledby="diagnostics-title" hidden>
+        <div class="page-title"><div><p class="eyebrow">System</p><h1 id="diagnostics-title">System Diagnostics</h1><p>Inspect model metadata, index state, available sensors, and runtime configuration.</p></div><button class="secondary" data-action="refresh">Refresh diagnostics</button></div>
+        <div id="system-details"></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

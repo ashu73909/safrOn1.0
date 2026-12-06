@@ -1,0 +1,45 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+# Local model weights and application data
+*.gguf
+data/*
+!data/.gitkeep
+app_storage/
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+
+# Local configuration and research documents
+.env
+.env.*
+!.env.example
+/rp2.pdf
+/RESEARCH_VALIDATION.md
+/ui-reference.png*
+/safrOn1.0-pre-migration-backup-*/
+/safrOn1.0-cleanup-archive-*/
+/safrOn1.0-experiments.json
+/safrOn1.0-experiments.csv
+*.tmp
+*.bak
+*.pem
+*.key
+
+*.egg-info/
+.coverage
+htmlcov/
+
+# Private cutover materials and legacy exports
+/docs/storage-cutover.md
+/scripts/migrate_storage.py
+/luminix-experiments.json
+/luminix-experiments.csv
+/luminix-research-results.json
+/luminix-live-verification.json
+/safrOn1.0-release-handoff-*/

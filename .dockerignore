@@ -1,0 +1,11 @@
+# Include only the inputs required by the Dockerfile.
+**
+!requirements.txt
+!LICENSE
+!app/**/*.py
+!app/static/app.js
+!app/static/index.html
+!app/static/render.js
+!app/static/styles.css
+!app/static/test-results.json
+!models/README.md

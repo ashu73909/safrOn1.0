@@ -1,0 +1,38 @@
+{
+  "timestamp": "2026-12-07 (Asia/Kolkata)",
+  "collected": 91,
+  "passed": 91,
+  "failed": 0,
+  "skipped": 0,
+  "duration_seconds": 4.77,
+  "command": "python -B -m pytest tests -v --junitxml=/tmp/safron-regression.xml",
+  "scope": "Fresh local regression in a disposable Docker container with scratch data and no model mounts. Independent checks used synthetic inputs and injected providers. Scientific benchmark evidence is recorded separately.",
+  "environment": {
+    "base_image": "safron:1.0",
+    "base_image_id": "sha256:30f6c27622651d6f19446cad53fc5653b204837cb7ccb565e7556977a08b3ef2",
+    "platform": "Linux 6.18.58.1-microsoft-standard-WSL2 x86_64",
+    "python": "3.11.18",
+    "llama_cpp_python": "0.3.35",
+    "pytest": "8.3.4",
+    "httpx": "0.28.1",
+    "storage_dir": "/tmp/safron-regression-data/storage"
+  },
+  "supplemental_checks": [
+    "Environment variable precedence",
+    "Text-bearing PDF ingestion and page attribution",
+    "Isolated indexing and adaptive benchmark orchestration and history",
+    "SQLite migration and existing-destination protection",
+    "JavaScript JSON and CSV exports, browser session key migration, and workspace branding"
+  ],
+  "hosted_ci": "not run",
+  "historical_validation": {
+    "timestamp": "2026-12-05 (Asia/Kolkata)",
+    "passed": 91,
+    "failed": 0,
+    "skipped": 0,
+    "baseline_passed": 83
+  },
+  "warnings": [
+    "Starlette TestClient anyio BlockingPortal deprecation."
+  ]
+}

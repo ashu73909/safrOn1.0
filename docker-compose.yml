@@ -1,0 +1,24 @@
+name: safron
+
+services:
+  safron:
+    build: .
+    image: safron:1.0
+    ports:
+      - "${SAFRON_PUBLISHED_PORT:-8000}:${SAFRON_PORT:-${LUMINIX_PORT:-8000}}"
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      # Drop GGUF model files here from the host — see models/README.md.
+      # Mounted (not baked into the image) so swapping models never
+      # requires a rebuild.
+      - ./models:/app/models
+      # Ingested documents + the SQLite manifest/vector store persist here
+      # across container restarts.
+      - ./data:/app/data
+    environment:
+      SAFRON_HOST: "${SAFRON_HOST:-${LUMINIX_HOST:-0.0.0.0}}"
+      SAFRON_PORT: "${SAFRON_PORT:-${LUMINIX_PORT:-8000}}"
+      SAFRON_PUBLISHED_PORT: "${SAFRON_PUBLISHED_PORT:-8000}"
+    restart: unless-stopped
